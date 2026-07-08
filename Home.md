@@ -10,3 +10,8 @@ uvicorn main:app --reload
 ```
 npm run dev
 ```
+
+## How To
+[How to contribute](https://github.com/Metis-IITGandhinagar/meta-iitgn/wiki/How-to-contribute)  
+[Setup Backend](https://github.com/Metis-IITGandhinagar/meta-iitgn/wiki/Setup-Backend)  
+[Setup Frontend](https://github.com/Metis-IITGandhinagar/meta-iitgn/wiki/Setup-Frontend)  
