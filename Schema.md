@@ -1,6 +1,5 @@
 Use https://dbdiagram.io/d to visualize
-
-NOT COMPLETE
+FROZEN ❄️ (dont change db)
 
 ```
 Enum user_role {
