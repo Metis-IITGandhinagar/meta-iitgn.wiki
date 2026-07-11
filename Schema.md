@@ -1,4 +1,4 @@
-Use https://dbdiagram.io/d to visualize
+Use https://dbdiagram.io/d to visualize  
 FROZEN ❄️ (dont change db)
 
 ```
