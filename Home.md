@@ -5,8 +5,7 @@ First, clone the project and [install the dependencies](https://github.com/Metis
 **You need env keys to run the backend, ask me on dm. Don't add them to GitHub.**
 
 ```
-cd backend
-uvicorn main:app --reload 
+npm run dev
 ```
 ## Running Frontend
 ```
