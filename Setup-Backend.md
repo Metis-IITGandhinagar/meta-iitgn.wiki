@@ -1,68 +1,66 @@
-CD to backend
+## 1. Local Setup
+
+### Prerequisites
+
+* Node.js (v18+)
+
+### Steps
+
+1. **Install dependencies:**
 ```bash
 cd backend
+npm install
+
 ```
-### 1. Create the Virtual Environment
 
-Navigate to your project directory and run the following command:
 
-* **Windows:**
+2. **Configure environment:**
+Create a `.env` file in the root of the backend folder:
+```env
+DATABASE_URL="postgresql://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:6543/postgres?pgbouncer=true"
+PORT=3001
+
+```
+
+
+3. **Synchronize database & generate Prisma client:**
 ```bash
-python -m venv .venv
+npx prisma db push
 
 ```
 
 
-* **macOS/Linux:**
+4. **Start the development server:**
 ```bash
-python3 -m venv .venv
+npm run dev
 
 ```
-
-
-
 ---
 
-### 2. Activate the Environment
+## 2. Render Deployment Setup
 
-Before installing anything, you must activate the environment so the terminal knows to use it.
+Deploy the backend as a **Web Service** on Render:
 
-* **Windows (Command Prompt):**
-```cmd
-.venv\Scripts\activate
+### Environment Variables
 
-```
+Configure the following in the Render Dashboard under **Environment**:
 
+* `DATABASE_URL`: Your Supabase connection string (use the connection-pooled URL ending in `?pgbouncer=true` if using serverless or connection-heavy environments).
+* `NODE_ENV`: `production`
 
-* **Windows (PowerShell):**
-```powershell
-.venv\Scripts\Activate.ps1
+### Build Settings
 
-```
-
-
-* **macOS/Linux:**
+* **Root Directory**: `backend` (if deploying from a monorepo root)
+* **Runtime**: `Node`
+* **Build Command**:
 ```bash
-source .venv/bin/activate
+npm install && npx prisma generate && npm run build
 
 ```
 
 
-
----
-
-### 3. Install Packages
-
-To manage your dependencies efficiently, it is best practice to keep a `requirements.txt` file. You can install all dependencies from this file by running:
-
+* **Start Command**:
 ```bash
-pip install -r requirements.txt
+npm start
 
 ```
-
----
-
-### Helpful Workflow Commands
-
-* **Save current environment state:** `pip freeze > requirements.txt`
-* **Deactivate the environment:** Simply type `deactivate` in your terminal.
