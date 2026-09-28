@@ -1,66 +1,101 @@
-## 1. Local Setup
+# Backend Setup Guide ⚙️
 
-### Prerequisites
+This guide walks you through setting up and running the **Express 5 + Prisma ORM** backend API locally.
 
-* Node.js (v18+)
+---
 
-### Steps
+## 📋 Prerequisites
 
-1. **Install dependencies:**
+- **Node.js**: v18 or higher (v20+ LTS recommended)
+- **npm**: v9 or higher
+- **PostgreSQL**: A local PostgreSQL database (v14+) or a free cloud database like [Supabase](https://supabase.com).
+
+---
+
+## 🚀 Step-by-Step Local Setup
+
+### 1. Install Dependencies
+Navigate to the `backend/` folder and install packages:
 ```bash
 cd backend
 npm install
-
 ```
 
-
-2. **Configure environment:**
-Create a `.env` file in the root of the backend folder:
-```env
-DATABASE_URL="postgresql://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:6543/postgres?pgbouncer=true"
-PORT=3001
-
-```
-
-
-3. **Synchronize database & generate Prisma client:**
+### 2. Configure Environment Variables
+Create your local `.env` file by copying the template:
 ```bash
-npx prisma db push
-
+cp .env.example .env
 ```
 
+Open `backend/.env` in your editor and configure the variables:
 
-4. **Start the development server:**
+```env
+# Server Port
+PORT=3001
+NODE_ENV=development
+
+# Database Connection (PostgreSQL or Supabase)
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/wiki?schema=public"
+
+# Supabase DDL Connection (Only if using Supabase Connection Pooler):
+# DATABASE_URL_DDL="postgresql://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:5432/postgres"
+
+# Authentication
+JWT_SECRET=your_secret_key_at_least_32_characters_long
+
+# CORS Allowed Origin
+FRONTEND_URL=http://localhost:3000
+```
+
+> **Why two URLs if using Supabase?**  
+> Supabase's port `6543` connection pooler runs in transaction mode (`?pgbouncer=true`) and rejects DDL statements (`CREATE TABLE`, `ALTER TABLE`). Direct migrations require port `5432` (`DATABASE_URL_DDL`).
+
+### 3. Synchronize Database Schema
+Generate the Prisma client bindings and push schema tables to your database:
+```bash
+# Generate Prisma Client
+npx prisma generate
+
+# Apply schema to database
+npx prisma db push
+```
+*(If using Supabase pooler, run: `DATABASE_URL=$DATABASE_URL_DDL npx prisma db push`)*
+
+### 4. Start the Development Server
 ```bash
 npm run dev
-
 ```
+The backend API server will start in live reload mode on **`http://localhost:3001`**.
+
 ---
 
-## 2. Render Deployment Setup
+## 📜 Available Scripts
 
-Deploy the backend as a **Web Service** on Render:
+| Script | Command | Purpose |
+|---|---|---|
+| `npm run dev` | `tsx watch src/server.ts` | Runs server with hot-reload via `tsx` |
+| `npm run build` | `tsc` | Compiles TypeScript source to JavaScript (`dist/`) |
+| `npm run start` | `node dist/server.js` | Runs compiled production code |
+| `npx prisma studio` | `npx prisma studio` | Opens local web GUI to inspect database records |
 
-### Environment Variables
+---
 
-Configure the following in the Render Dashboard under **Environment**:
+## ☁️ Deployment (Render / VPS)
 
-* `DATABASE_URL`: Your Supabase connection string (use the connection-pooled URL ending in `?pgbouncer=true` if using serverless or connection-heavy environments).
-* `NODE_ENV`: `production`
-
-### Build Settings
-
-* **Root Directory**: `backend` (if deploying from a monorepo root)
-* **Runtime**: `Node`
-* **Build Command**:
-```bash
-npm install && npx prisma generate && npm run build
-
-```
-
-
-* **Start Command**:
-```bash
-npm start
-
-```
+### Render Web Service Settings
+- **Root Directory**: `backend`
+- **Runtime**: `Node`
+- **Build Command**:
+  ```bash
+  npm install && npx prisma generate && npm run build
+  ```
+- **Start Command**:
+  ```bash
+  npm start
+  ```
+- **Environment Variables**:
+  - `DATABASE_URL`: Your production database URL.
+  - `NODE_ENV`: `production`
+  - `PORT`: (Set automatically by Render or default to 3001)
+  - `JWT_SECRET`: Secure production secret.
+  - `FRONTEND_URL`: Production URL of your Next.js frontend.
