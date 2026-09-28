@@ -78,5 +78,5 @@ npm run dev
 ## 🔗 Useful Links
 
 - **Main Repository:** [Metis-IITGandhinagar/meta-iitgn](https://github.com/Metis-IITGandhinagar/meta-iitgn)
-- **Live Production:** [https://meta-iitgn-vercel.vercel.app](https://meta-iitgn-vercel.vercel.app)
+- **Live Production:** [https://meta-iitgn-vercel.vercel.app](https://meta.metis-iitgn.tech/)
 - **Contribution Guide in Repo:** [`CONTRIBUTING.md`](https://github.com/Metis-IITGandhinagar/meta-iitgn/blob/main/CONTRIBUTING.md)
